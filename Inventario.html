@@ -158,6 +158,9 @@ dialog .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8
 #cam > *{min-width:0}
 .storehead{font-weight:800;font-size:16px;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
 .storeSel{max-width:100%}
+header.top select#storeCur{background:var(--navy2);color:#fff;border:1px solid #34506e;border-radius:20px;padding:5px 8px;font-size:13px;max-width:170px}
+.storeChecks{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}.storeChecks label{display:inline-flex!important;align-items:center;gap:4px;font-size:13px;font-weight:normal;margin:0;white-space:nowrap;width:auto}.storeChecks input{width:auto;margin:0}
+.ztag{font-size:12px;color:var(--muted)}
 /* ---------- Etiquetas ---------- */
 .lblbtn{background:linear-gradient(135deg,#f2a93b,#e08a12);color:#14212f;border:0;margin-bottom:16px;box-shadow:0 6px 16px rgba(224,138,18,.3)}
 .lblbtn .badge{background:#14212f;color:#fff;margin-left:6px}
@@ -255,6 +258,7 @@ dialog .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8
     <div class="pill" id="syncPill">…</div>
     <div class="sp"></div>
     <span class="pill" id="storePill" hidden></span>
+    <select id="storeCur" title="Tienda en la que estás contando" hidden></select>
     <button id="userBtn">👤 <span id="userName"></span></button>
   </header>
   <nav class="tabs" id="tabs" hidden>
@@ -427,7 +431,7 @@ dialog .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8
           <div><label for="nuUser">Usuario (para entrar)</label><input id="nuUser" placeholder="p. ej. ana" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
           <div><label for="nuPin">PIN (6 números)</label><input id="nuPin" inputmode="numeric" maxlength="6" placeholder="p. ej. 482915" autocomplete="off"></div>
           <div><label for="nuRole">Tipo</label><select id="nuRole"><option value="empleado">Empleado (solo contar)</option><option value="admin">Administrador</option></select></div>
-          <div><label for="nuStore">Tienda</label><select id="nuStore" class="storeSel"></select></div>
+          <div style="grid-column:1/-1"><label>Tiendas (puedes marcar varias)</label><div id="nuStores" class="storeChecks"></div></div>
         </div>
         <div class="row" style="margin-top:12px"><button class="primary">+ Crear usuario</button><button type="button" class="link" id="genPin">Generar PIN</button><span class="err" id="nuErr" style="margin:0"></span></div>
       </form>
@@ -650,7 +654,7 @@ async function boot(){
   if (session){
     const cached = (() => { try{ return JSON.parse(localStorage.getItem('inv.me')); }catch(e){ return null; } })();
     try{
-      const {data, error} = await SB.from('inv_profiles').select('id, username, display_name, role, active, store_id').eq('id', session.user.id).maybeSingle();
+      const {data, error} = await SB.from('inv_profiles').select('id, username, display_name, role, active, store_id, store_ids').eq('id', session.user.id).maybeSingle();
       if (error) throw error;
       if (!data || !data.active){ await SB.auth.signOut(); showAuth('Tu usuario está desactivado. Habla con el administrador.'); return; }
       ME = data; localStorage.setItem('inv.me', JSON.stringify(ME));
@@ -752,7 +756,7 @@ async function syncZones(){
       else {
         const z = L.zones.find(x => x.id === id);
         if (!z){ delete L.sync[id]; continue; }
-        r = await SB.from('inv_zones_live').upsert({id:z.id, user_id:ME.id, user_name:ME.display_name, store_id:ME.store_id || null, store_name:myStoreName(), zone:z.name, status:z.status,
+        r = await SB.from('inv_zones_live').upsert({id:z.id, user_id:ME.id, user_name:ME.display_name, store_id:zStore(z), store_name:zStoreName(z), zone:z.name, status:z.status,
           items:z.items, line_count:z.items.length, units:zoneUnits(z), created_at:new Date(z.created).toISOString(), updated_at:new Date().toISOString()});
       }
       if (r.error) throw r.error;
@@ -782,7 +786,7 @@ async function restoreZones(){
     const sentIds = new Set((subs || []).map(s => s.client_id));
     for (const r of missing){
       const sent = sentIds.has(r.id);
-      L.zones.push({id:r.id, name:r.zone, created:Date.parse(r.created_at), status:sent ? 'sent' : 'open', sentAt:sent ? Date.parse(r.updated_at) : undefined, items:r.items || []});
+      L.zones.push({id:r.id, name:r.zone, store_id:r.store_id || null, created:Date.parse(r.created_at), status:sent ? 'sent' : 'open', sentAt:sent ? Date.parse(r.updated_at) : undefined, items:r.items || []});
       if (sent) markZone(r.id);
     }
     saveNow(); renderHome();
@@ -996,7 +1000,7 @@ function renderHome(){
   if (!zs.length){ $('#zoneList').innerHTML = `<div class="empty">Aún no tienes zonas.<br>Escribe arriba el nombre de la zona que vas a contar y pulsa <b>+ Crear</b>.</div>`; return; }
   $('#zoneList').innerHTML = zs.map(z => {
     const pend = z.status === 'pending', sent = z.status === 'sent';
-    return `<div class="zcard" data-z="${z.id}"><div class="zi">${sent ? '✅' : pend ? '⏳' : '📦'}</div><div class="grow"><div class="zn">${esc(z.name)}</div>
+    return `<div class="zcard" data-z="${z.id}"><div class="zi">${sent ? '✅' : pend ? '⏳' : '📦'}</div><div class="grow"><div class="zn">${esc(z.name)}${myStores().length > 1 ? ` <span class="ztag">🏬 ${esc(zStoreName(z) || 'Sin tienda')}</span>` : ''}</div>
       <div class="zs">${z.items.length} productos · ${fmtN(zoneUnits(z))} unidades · ${fmtDT(z.created)}</div></div>
       ${sent ? `<span class="badge b-ok">Enviada ${fmtT(z.sentAt)}</span>` : pend ? '<span class="badge b-rep">Pendiente de enviar</span>' : '<span class="badge b-blue">En curso</span>'}</div>`;
   }).join('');
@@ -1006,7 +1010,7 @@ $('#newZoneForm').addEventListener('submit', e => {
   e.preventDefault();
   const name = $('#newZoneName').value.trim(); if (!name) { $('#newZoneName').focus(); return; }
   if (L.zones.some(z => z.status === 'open' && z.name.toLowerCase() === name.toLowerCase()) && !confirm(`Ya tienes una zona «${name}» en curso. ¿Crear otra igual?`)) return;
-  const z = {id:uid(), name, created:now(), status:'open', items:[]};
+  const z = {id:uid(), name, store_id:curStore(), created:now(), status:'open', items:[]};
   L.zones.push(z); $('#newZoneName').value = ''; $('#newZoneName').blur();
   changed(); openZone(z.id);
 });
@@ -1263,7 +1267,7 @@ $('#fdSend').addEventListener('click', () => {
   $('#finishDlg').close();
   const unk = z.items.filter(it => isUnknown(it.c)).length;
   const lines = z.items.slice().sort((a, b) => a.c.localeCompare(b.c, 'es', {numeric:true})).map(it => [it.c, it.q]);
-  const p = {client_id:z.id, user_id:ME.id, user_name:ME.display_name, store_id:ME.store_id || null, store_name:myStoreName(), zone:z.name, lines, line_count:lines.length, units:zoneUnits(z), unknown_count:unk};
+  const p = {client_id:z.id, user_id:ME.id, user_name:ME.display_name, store_id:zStore(z), store_name:zStoreName(z), zone:z.name, lines, line_count:lines.length, units:zoneUnits(z), unknown_count:unk};
   z.status = 'pending'; L.outbox.push({t:'sub', p}); changed();
   renderZone(); showTab('count'); flushOutbox();
   toast(navigator.onLine ? 'Enviando…' : '⏳ Sin conexión: se enviará sola cuando vuelva internet', 4000);
@@ -1674,25 +1678,24 @@ async function loadUsers(){
 }
 function renderUsers(){
   renderStoresAdmin();
-  const opts = sel => `<option value="">— Sin tienda —</option>` + STORES.map(s => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(s.name)}</option>`).join('');
-  $('#userList').innerHTML = USERS.map(u => `<div class="urow" data-u="${u.id}"><div class="grow"><b>${esc(u.display_name)}</b> ${u.role === 'admin' ? '<span class="badge b-blue">Admin</span>' : '<span class="badge">Empleado</span>'} ${u.active ? '' : '<span class="badge b-bad">Desactivado</span>'} ${u.store_id ? '' : '<span class="badge b-rep">sin tienda</span>'}
+  $('#userList').innerHTML = USERS.map(u => `<div class="urow" data-u="${u.id}"><div class="grow"><b>${esc(u.display_name)}</b> ${u.role === 'admin' ? '<span class="badge b-blue">Admin</span>' : '<span class="badge">Empleado</span>'} ${u.active ? '' : '<span class="badge b-bad">Desactivado</span>'} ${userStores(u).length ? '' : '<span class="badge b-rep">sin tienda</span>'}
     <div class="small muted">Usuario: <b class="mono">${esc(u.username)}</b> · ${u.last_sign_in_at ? 'última entrada ' + fmtDT(Date.parse(u.last_sign_in_at)) : 'nunca ha entrado'}</div>
-    <label class="small">🏬 <select data-ustore>${opts(u.store_id)}</select></label></div>
+    <div class="storeChecks" data-ustores>🏬 ${STORES.map(s => `<label><input type="checkbox" value="${s.id}" ${userStores(u).includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('') || '<span class="muted">crea primero las tiendas</span>'}</div></div>
     ${u.id === ME.id ? '<span class="small muted">(tú)</span><button data-ua="pin">Cambiar PIN</button>' : `<button data-ua="pin">Cambiar PIN</button><button data-ua="role">${u.role === 'admin' ? 'Hacer empleado' : 'Hacer admin'}</button><button data-ua="active">${u.active ? 'Desactivar' : 'Activar'}</button><button data-ua="del" class="danger">Eliminar</button>`}</div>`).join('') || '<p class="muted">No hay usuarios.</p>';
 }
 const genPin = () => String(Math.floor(100000 + Math.random() * 900000));
 $('#genPin').addEventListener('click', () => { $('#nuPin').value = genPin(); });
 $('#newUserForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const name = $('#nuName').value.trim(), username = normUser($('#nuUser').value), pin = $('#nuPin').value.trim(), role = $('#nuRole').value, store_id = $('#nuStore').value || null;
-  if (!store_id && role !== 'admin' && STORES.length && !confirm('No has elegido tienda para este usuario. ¿Crearlo sin tienda?')) return;
+  const name = $('#nuName').value.trim(), username = normUser($('#nuUser').value), pin = $('#nuPin').value.trim(), role = $('#nuRole').value, store_ids = [...document.querySelectorAll('#nuStores input:checked')].map(i => i.value);
+  if (!store_ids.length && role !== 'admin' && STORES.length && !confirm('No has elegido tienda para este usuario. ¿Crearlo sin tienda?')) return;
   if (!name || username.length < 2){ $('#nuErr').textContent = 'Escribe el nombre y el usuario.'; return; }
   if (!/^\d{6}$/.test(pin)){ $('#nuErr').textContent = 'El PIN debe tener 6 números.'; return; }
   $('#nuErr').textContent = '';
   try{
-    await fnCall({action:'create', name, username, pin, role, store_id});
-    alert(`✔ Usuario creado.\n\nNombre: ${name}\nUsuario: ${username}\nPIN: ${pin}\nTienda: ${storeName(store_id)}\n\nDáselo a la persona. Entrará en https://aquitaniamobles.github.io/inventario/ y se quedará conectada en su móvil.`);
-    $('#newUserForm').reset(); loadUsers();
+    await fnCall({action:'create', name, username, pin, role, store_ids});
+    alert(`✔ Usuario creado.\n\nNombre: ${name}\nUsuario: ${username}\nPIN: ${pin}\nTiendas: ${store_ids.length ? store_ids.map(storeName).join(', ') : 'sin tienda'}\n\nDáselo a la persona. Entrará en https://aquitaniamobles.github.io/inventario/ y se quedará conectada en su móvil.`);
+    $('#newUserForm').reset(); renderStorePickers(); loadUsers();
   }catch(err){ $('#nuErr').textContent = err.message; }
 });
 $('#userList').addEventListener('click', async e => {
@@ -1718,16 +1721,29 @@ $('#userList').addEventListener('click', async e => {
 });
 
 $('#userList').addEventListener('change', async e => {
-  const s = e.target.closest('[data-ustore]'); if (!s) return;
-  const u = USERS.find(x => x.id === s.closest('[data-u]').dataset.u); if (!u) return;
-  try{ await fnCall({action:'set_store', id:u.id, store_id:s.value || null}); u.store_id = s.value || null; toast(`🏬 ${u.display_name} → ${storeName(u.store_id)}`); renderUsers(); }
+  const box = e.target.closest('[data-ustores]'); if (!box) return;
+  const u = USERS.find(x => x.id === box.closest('[data-u]').dataset.u); if (!u) return;
+  const ids = [...box.querySelectorAll('input:checked')].map(i => i.value);
+  try{ await fnCall({action:'set_stores', id:u.id, store_ids:ids}); u.store_ids = ids; u.store_id = ids[0] || null; toast(`🏬 ${u.display_name} → ${ids.length ? ids.map(storeName).join(', ') : 'sin tienda'}`); renderUsers(); }
   catch(err){ alert(err.message); loadUsers(); }
 });
 
 /* ================= Tiendas ================= */
 let STORES = (() => { try{ return JSON.parse(localStorage.getItem('inv.stores')) || []; }catch(e){ return []; } })();
 const storeName = id => (STORES.find(s => s.id === id) || {}).name || 'Sin tienda';
-const myStoreName = () => ME && ME.store_id ? storeName(ME.store_id) : null;
+// Un usuario puede tener varias tiendas (store_ids); store_id es la antigua (una sola)
+const userStores = u => { const ids = u && u.store_ids && u.store_ids.length ? u.store_ids : (u && u.store_id ? [u.store_id] : []); return STORES.length ? ids.filter(id => STORES.some(s => s.id === id)) : ids; };
+const myStores = () => userStores(ME);
+// Tienda en la que se está trabajando ahora (si tiene varias, la elige arriba)
+function curStore(){
+  const mine = myStores(); if (!mine.length) return null;
+  const k = localStorage.getItem('inv.curstore.' + ME.id);
+  return mine.includes(k) ? k : mine[0];
+}
+const myStoreName = () => { const id = curStore(); return id ? storeName(id) : null; };
+// Tienda de una zona: la que se eligió al crearla (las zonas antiguas usan la actual)
+const zStore = z => (z.store_id !== undefined ? z.store_id : curStore()) || null;
+const zStoreName = z => { const id = zStore(z); return id ? storeName(id) : null; };
 // filtro: '' = todas, '-' = sin tienda, o el id de la tienda
 const storeMatch = (x, st) => !st || (st === '-' ? !x.store_id : x.store_id === st);
 // Agrupa una lista por tienda, en el orden de las tiendas y «Sin tienda» al final
@@ -1746,16 +1762,25 @@ async function loadStores(){
   renderStorePickers();
 }
 function renderStorePickers(){
-  const pill = $('#storePill'); pill.hidden = !(ME && ME.store_id); pill.textContent = '🏬 ' + (myStoreName() || '');
+  const mine = ME ? myStores() : [], pill = $('#storePill'), cur = $('#storeCur');
+  pill.hidden = mine.length !== 1; pill.textContent = '🏬 ' + (myStoreName() || '');
+  cur.hidden = mine.length < 2;
+  if (mine.length > 1){ cur.innerHTML = mine.map(id => `<option value="${id}">🏬 ${esc(storeName(id))}</option>`).join(''); cur.value = curStore(); }
+  const nuBox = $('#nuStores'), nuSel = [...nuBox.querySelectorAll('input:checked')].map(i => i.value);
+  nuBox.innerHTML = STORES.map(s => `<label><input type="checkbox" value="${s.id}" ${nuSel.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('') || '<span class="small muted">Crea primero las tiendas (abajo).</span>';
   const opts = STORES.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
   for (const id of ['subsStore', 'liveStore']){ const el = $('#' + id); const v = el.value; el.innerHTML = '<option value="">🏬 Todas las tiendas</option>' + opts + '<option value="-">Sin tienda</option>'; el.value = v; }
-  const nu = $('#nuStore'), v = nu.value; nu.innerHTML = '<option value="">— Sin tienda —</option>' + opts; nu.value = v;
   if (TAB === 'users'){ if (USERS.length) renderUsers(); else renderStoresAdmin(); }
   if (TAB === 'subs') renderSubs();
   if (TAB === 'live') renderLive();
 }
+$('#storeCur').addEventListener('change', e => {
+  localStorage.setItem('inv.curstore.' + ME.id, e.target.value);
+  toast(`🏬 Ahora cuentas en ${storeName(e.target.value)}. Las zonas nuevas irán a esta tienda.`);
+  renderStorePickers(); if (typeof renderHome === 'function') renderHome();
+});
 function renderStoresAdmin(){
-  const count = id => USERS.filter(u => u.store_id === id).length;
+  const count = id => USERS.filter(u => userStores(u).includes(id)).length;
   $('#storeList').innerHTML = STORES.map(s => `<div class="urow" data-store="${s.id}" style="margin-bottom:6px"><div class="grow"><b>🏬 ${esc(s.name)}</b> <span class="small muted">· ${count(s.id)} usuario${count(s.id) === 1 ? '' : 's'}</span></div><button data-sa="ren">Renombrar</button><button class="danger" data-sa="del">Eliminar</button></div>`).join('')
     || '<p class="muted" style="margin:0">Todavía no hay tiendas. Añade las tuyas aquí abajo y luego asigna cada usuario a su tienda.</p>';
 }
@@ -2250,7 +2275,7 @@ $('#newTaskBtn').addEventListener('click', async () => {
   $('#tkUsers').innerHTML = `<label><input type="checkbox" id="tkAll" checked> <b>Todos</b></label>` +
     (STORES.length ? `<div style="width:100%" class="small muted">Tiendas:</div>` + STORES.map(s => `<label><input type="checkbox" class="tkU tkS" value="${s.id}"> 🏬 ${esc(s.name)}</label>`).join('') : '') +
     `<div style="width:100%" class="small muted">Personas:</div>` +
-    USERS.filter(u => u.active).map(u => `<label><input type="checkbox" class="tkU tkP" value="${u.id}"> ${esc(u.display_name)}${u.store_id ? ` <span class="small muted">(${esc(storeName(u.store_id))})</span>` : ''}</label>`).join('');
+    USERS.filter(u => u.active).map(u => `<label><input type="checkbox" class="tkU tkP" value="${u.id}"> ${esc(u.display_name)}${userStores(u).length ? ` <span class="small muted">(${esc(userStores(u).map(storeName).join(', '))})</span>` : ''}</label>`).join('');
   $('#tkAll').addEventListener('change', e => { if (e.target.checked) document.querySelectorAll('.tkU').forEach(c => c.checked = false); });
   document.querySelectorAll('.tkU').forEach(c => c.addEventListener('change', () => { $('#tkAll').checked = ![...document.querySelectorAll('.tkU')].some(x => x.checked); }));
 });
