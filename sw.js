@@ -1,7 +1,7 @@
 // Service worker: permite instalar la app y abrirla sin internet.
 // Con internet siempre carga la última versión; sin internet usa la copia guardada.
 // Las llamadas al servidor (Supabase) no pasan por aquí.
-const CACHE = 'inventario-agil-v4';
+const CACHE = 'inventario-agil-v5';
 const FILES = ['./', './Inventario.html', './manifest.webmanifest', './supabase.js', './zxing.min.js', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 
 self.addEventListener('install', e => {

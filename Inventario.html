@@ -4,20 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inventario Ágil</title>
-<meta name="theme-color" content="#14212f">
+<meta name="theme-color" content="#1a1a1a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
+/* Neue Montreal (Pangram Pangram): archivos en la carpeta fonts/ */
+@font-face{font-family:"Neue Montreal";font-weight:300;font-style:normal;font-display:swap;src:local("PP Neue Montreal Light"),local("Neue Montreal Light"),url("fonts/PPNeueMontreal-Light.woff2") format("woff2"),url("fonts/PPNeueMontreal-Light.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:300;font-style:italic;font-display:swap;src:local("PP Neue Montreal Light Italic"),local("Neue Montreal Light Italic"),url("fonts/PPNeueMontreal-LightItalic.woff2") format("woff2"),url("fonts/PPNeueMontreal-LightItalic.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:400;font-style:normal;font-display:swap;src:local("PP Neue Montreal Regular"),local("Neue Montreal Regular"),url("fonts/PPNeueMontreal-Regular.woff2") format("woff2"),url("fonts/PPNeueMontreal-Regular.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:400;font-style:italic;font-display:swap;src:local("PP Neue Montreal Regular Italic"),local("Neue Montreal Regular Italic"),url("fonts/PPNeueMontreal-Italic.woff2") format("woff2"),url("fonts/PPNeueMontreal-Italic.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:500;font-style:normal;font-display:swap;src:local("PP Neue Montreal Medium"),local("Neue Montreal Medium"),url("fonts/PPNeueMontreal-Medium.woff2") format("woff2"),url("fonts/PPNeueMontreal-Medium.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:500;font-style:italic;font-display:swap;src:local("PP Neue Montreal Medium Italic"),local("Neue Montreal Medium Italic"),url("fonts/PPNeueMontreal-MediumItalic.woff2") format("woff2"),url("fonts/PPNeueMontreal-MediumItalic.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:600;font-style:normal;font-display:swap;src:local("PP Neue Montreal Semibold"),local("Neue Montreal Semibold"),url("fonts/PPNeueMontreal-Semibold.woff2") format("woff2"),url("fonts/PPNeueMontreal-Semibold.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:600;font-style:italic;font-display:swap;src:local("PP Neue Montreal Semibold Italic"),local("Neue Montreal Semibold Italic"),url("fonts/PPNeueMontreal-SemiboldItalic.woff2") format("woff2"),url("fonts/PPNeueMontreal-SemiboldItalic.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:700;font-style:normal;font-display:swap;src:local("PP Neue Montreal Bold"),local("Neue Montreal Bold"),url("fonts/PPNeueMontreal-Bold.woff2") format("woff2"),url("fonts/PPNeueMontreal-Bold.otf") format("opentype")}
+@font-face{font-family:"Neue Montreal";font-weight:700;font-style:italic;font-display:swap;src:local("PP Neue Montreal Bold Italic"),local("Neue Montreal Bold Italic"),url("fonts/PPNeueMontreal-BoldItalic.woff2") format("woff2"),url("fonts/PPNeueMontreal-BoldItalic.otf") format("opentype")}
 :root{
-  --bg:#eef1f5; --panel:#fff; --panel2:#f6f8fa; --line:#d5dbe3; --line2:#edf0f3; --text:#17202a; --muted:#5f6b78;
-  --accent:#1f6feb; --accent-soft:#e3edff; --ok:#1a7f37; --ok-soft:#dcf5e3; --rep:#9a6700; --rep-soft:#fff3c4;
-  --bad:#cf222e; --bad-soft:#ffe3e5; --navy:#14212f; --navy2:#22344a;
+  /* Colores Aquitania: tinta, piedra y gris botón (aquitania.net) */
+  --bg:#f1efeb; --panel:#fff; --panel2:#ecebe8; --line:#d9d6cf; --line2:#ecebe8; --text:#1a1a1a; --muted:#77756f;
+  --accent:#1a1a1a; --accent-soft:#e6e3dc; --ok:#4c6b46; --ok-soft:#e2e9dc; --rep:#a85d32; --rep-soft:#f5e5d8;
+  --bad:#a8322d; --bad-soft:#f5dfdc; --navy:#1a1a1a; --navy2:#484847; --terra:#b0643c;
+  --font:"Neue Montreal","PP Neue Montreal","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--text);font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:16px/1.45 var(--font);letter-spacing:.005em;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;font-size:16px}
 button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 14px}
 button:hover{border-color:#a9b4c2}
@@ -158,6 +171,7 @@ dialog .df{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8
 #cam > *{min-width:0}
 .storehead{font-weight:800;font-size:16px;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
 .storeSel{max-width:100%}
+.card.closing{border-left:4px solid var(--accent);margin-bottom:12px}
 header.top select#storeCur{background:var(--navy2);color:#fff;border:1px solid #34506e;border-radius:20px;padding:5px 8px;font-size:13px;max-width:170px}
 .storeChecks{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px}.storeChecks label{display:inline-flex!important;align-items:center;gap:4px;font-size:13px;font-weight:normal;margin:0;white-space:nowrap;width:auto}.storeChecks input{width:auto;margin:0}
 .ztag{font-size:12px;color:var(--muted)}
@@ -217,6 +231,60 @@ header.top select#storeCur{background:var(--navy2);color:#fff;border:1px solid #
   .subcard .a{grid-column:1 / -1;justify-content:flex-start}
   .bulk{top:calc(98px + env(safe-area-inset-top))}
 }
+
+/* ---------- Estilo Aquitania ---------- */
+h1,h2,.zhead .zt{font-weight:500;letter-spacing:-.01em}
+h2{font-size:26px}
+h3{font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+b,strong{font-weight:600}
+button{border-radius:999px;border-color:var(--line);font-weight:500;transition:background .15s,border-color .15s,color .15s}
+button:hover{border-color:var(--text)}
+button.primary,button.dark{background:var(--text);border-color:var(--text);color:#fff}
+button.primary:hover,button.dark:hover{background:var(--navy2);border-color:var(--navy2)}
+button.ok{background:var(--ok);border-color:var(--ok)}
+button.danger{border-color:#e3bcb8}
+button.link{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+button.big{font-weight:500;letter-spacing:.02em}
+input:not([type=checkbox]),select{border-radius:8px;border-color:var(--line)}
+input:focus,select:focus{outline:1.5px solid var(--text);border-color:var(--text)}
+input[type=checkbox],input[type=radio]{accent-color:var(--text)}
+.badge{font-weight:500;border-radius:999px;letter-spacing:.01em}
+.b-blue{background:#e4e7ea;color:#3d4a57}
+.auth{background:var(--bg)}
+.authcard{border-radius:4px;border:1px solid var(--line);box-shadow:none;padding:34px 28px}
+.authcard h1{font-weight:500;font-size:26px;letter-spacing:-.01em}
+.authcard label,.form-grid label,.flabel,.scanbox label{font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+header.top{background:var(--text);border-bottom:1px solid #000}
+header.top .brand{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+header.top button,header.top select#storeCur{background:transparent;border-color:#5a5a58}
+header.top button:hover{border-color:#fff}
+.pill{background:transparent;border:1px solid #5a5a58}
+.pill.on{color:#b9d3a9} .pill.off{color:#e6b08c} .pill.busy{color:#d8d6d0}
+nav.tabs{background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs button{border-radius:999px;font-weight:500;color:var(--muted)}
+nav.tabs button.on{background:var(--text);color:#fff}
+.card,.zcard,.items,.subcard,.urow,.prbar,.scanbox{border-radius:6px;border-color:var(--line);box-shadow:none}
+.zcard:hover{border-color:var(--text)}
+.zcard .zn,.subcard .t{font-weight:500}
+.it .q,.last .big{font-weight:500}
+.it .d{color:#3a3a39}
+.notice{border-radius:6px}
+.storehead{font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:14px;border-bottom:1px solid var(--text)}
+.card.closing{border-left:3px solid var(--terra)}
+.lblbtn{background:var(--terra);color:#fff;box-shadow:none;letter-spacing:.04em}
+.lblbtn:hover{background:#9a5531;border-color:#9a5531}
+.lblbtn .badge{background:#fff;color:var(--terra)}
+.finish{background:rgba(241,239,235,.96)}
+dialog{border-radius:6px;box-shadow:0 24px 60px rgba(26,26,26,.25)}
+dialog::backdrop{background:rgba(26,26,26,.5)}
+dialog .dh{font-weight:500}
+.tkind label{border-radius:6px;border-width:1px}
+.tkind label:has(input:checked){border-color:var(--text);background:var(--accent-soft)}
+.camtop,.cambar,#toast{background:var(--text)}
+.cambar button{background:transparent;border-color:#5a5a58}
+.lblprev{border-color:var(--text);border-radius:4px}
+.it .q:hover,.res:hover{background:var(--accent-soft)}
+@keyframes flash{0%{background:#f5e5d8}100%{background:#fff}}
 </style>
 </head>
 <body>
@@ -392,6 +460,11 @@ header.top select#storeCur{background:var(--navy2);color:#fff;border:1px solid #
         <select id="subsRange"><option value="1">Hoy</option><option value="7" selected>Últimos 7 días</option><option value="31">Últimos 30 días</option><option value="0">Todos</option></select>
         <input id="subsSearch" class="grow" placeholder="🔍 Zona o persona" autocomplete="off">
       </div>
+      <div class="card closing">
+        <b>🏁 Cierre del inventario de una tienda</b>
+        <div class="small muted">Elige arriba la tienda y el periodo (p. ej. «Hoy»). Se usan todos los envíos de la lista, o solo los que marques.</div>
+        <div class="row" style="margin-top:10px"><button id="dlReview" class="primary">1 · Excel de revisión (comparación con el stock)</button><button id="dlErp" class="primary">2 · Excel para subir al ERP</button></div>
+      </div>
       <div class="bulk">
         <button id="selAll">☑ Todos</button>
         <button id="dlSheets" class="primary">⬇ Excel (una hoja por zona)</button>
@@ -410,10 +483,11 @@ header.top select#storeCur{background:var(--navy2);color:#fff;border:1px solid #
       <h2>Catálogo de productos</h2>
       <div class="card" id="catStatus"></div>
       <div class="row" style="margin:12px 0">
+        <label for="catStore" style="margin:0">Catálogo de</label><select id="catStore" class="storeSel"></select>
         <button class="primary" id="catLoadBtn">📋 Importar Excel de stock</button>
         <input type="file" id="catFile" accept=".xlsx,.csv,.txt,.xls" hidden>
       </div>
-      <p class="muted small">Al importar, el catálogo nuevo sustituye al anterior y <b>se actualiza solo en todos los móviles y ordenadores</b> en unos segundos. Excel con el código ERP (normalmente columna A) y una o varias columnas con el código de barras del proveedor.</p>
+      <p class="muted small"><b>Un Excel por tienda:</b> elige la tienda, pulsa «Importar» y sube el Excel de stock de esa tienda. Sustituye al anterior de esa tienda y <b>se actualiza solo en los móviles de esa tienda</b> en unos segundos. Excel con el código ERP (normalmente columna A) y una o varias columnas con el código de barras del proveedor.</p>
       <h3>Probar un código</h3>
       <div class="row"><input id="testCode" class="grow mono" placeholder="Escribe o escanea un código" autocomplete="off"><button id="testBtn">Probar</button></div>
       <div id="testRes" class="last" style="margin-top:10px" hidden></div>
@@ -850,12 +924,14 @@ function parsePrice(v){
   const n = parseFloat(s); return isFinite(n) ? Math.round(n * 100) / 100 : NaN;
 }
 const fmtPrice = p => (p == null || !isFinite(p)) ? '' : Number(p).toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2});
-function stockOf(c){
-  if (!hasStock()) return null;
-  const k = c in CAT.stock ? c : CAT.erpN[norm(c)];
-  if (k != null && k in CAT.stock) return CAT.stock[k];
+function stockIn(K, c){
+  if (!K || !K.hasStock) return null;
+  const k = c in K.stock ? c : K.erpN[norm(c)];
+  if (k != null && k in K.stock) return K.stock[k];
   return k != null ? 0 : null;
 }
+const stockOf = c => stockIn(CAT, c);
+const descIn = (K, c) => K ? (K.desc[c] || K.desc[K.erpN[norm(c)]] || '') : '';
 function cmpOf(c, counted){
   const s = stockOf(c); if (s == null) return null;
   const d = round(counted - s);
@@ -865,11 +941,36 @@ const cmpHtml = (c, counted) => { const k = cmpOf(c, counted); return k ? ` <spa
 const isUnknown = c => !!CAT && !(norm(c) in CAT.erpN);
 function setMaps(rows){ MAPS = rows || []; EXTRA = Object.create(null); for (const m of MAPS) EXTRA[m.barcode] = m.erp; }
 
+// Un catálogo por tienda (con su stock) + uno general para las tiendas que aún no tienen el suyo
+let CATMETA = (() => { try{ return JSON.parse(localStorage.getItem('inv.catmeta')) || []; }catch(e){ return []; } })();
+const CATMEM = new Map();   // id → catálogo ya indexado
+const catMetaFor = st => (st && CATMETA.find(m => m.store_id === st)) || CATMETA.find(m => !m.store_id && m.row_count > 0) || null;
+async function fetchCat(meta){
+  if (!meta || !meta.row_count) return null;
+  const mem = CATMEM.get(meta.id); if (mem && mem.version === meta.version) return mem;
+  let raw = null; try{ raw = await idbGet('inv.cat.' + meta.id); }catch(e){}
+  if (!raw || raw.version !== meta.version){
+    const {data, error} = await SB.from('inv_catalog').select('data').eq('id', meta.id).single();
+    if (error) throw error;
+    raw = {id:meta.id, store_id:meta.store_id, name:meta.file_name, loaded:Date.parse(meta.updated_at), by:meta.updated_by_name, rows:data.data || [], version:meta.version};
+    try{ await idbSet('inv.cat.' + meta.id, raw); }catch(e){}
+  }
+  const c = raw.rows.length ? buildCatIndex({...raw}) : null;
+  if (c) CATMEM.set(meta.id, c);
+  return c;
+}
+// Catálogo de una tienda. Si la tienda no tiene el suyo se usa el general, pero sin stock (no sería el suyo)
+async function catForStore(st){
+  const m = catMetaFor(st), c = await fetchCat(m); if (!c) return null;
+  return !st || m.store_id === st ? c : Object.assign({}, c, {hasStock:false, fallback:true});
+}
+async function useCatalog(){
+  try{ CAT = await catForStore(curStore()); }catch(e){ console.warn('useCatalog', e); }
+  renderAll();
+}
 async function loadCatalogCache(){
-  try{
-    const c = await idbGet('inv.catalog'); if (c){ CATV = c.version; CAT = c.rows && c.rows.length ? buildCatIndex(c) : null; }
-    const m = await idbGet('inv.maps'); if (m) setMaps(m);
-  }catch(e){ console.warn(e); }
+  try{ CAT = await catForStore(curStore()); }catch(e){ console.warn(e); }
+  try{ const m = await idbGet('inv.maps'); if (m) setMaps(m); }catch(e){ console.warn(e); }
 }
 let catSyncing = false;
 async function syncCatalog(force){
@@ -878,14 +979,13 @@ async function syncCatalog(force){
     const {data:v, error} = await SB.from('inv_catalog_version').select('version').eq('id', 1).single();
     if (error) throw error;
     if (force || v.version !== CATV){
-      const {data, error:e2} = await SB.from('inv_catalog').select('file_name, row_count, data, version, updated_at, updated_by_name').eq('id', 1).single();
+      const {data, error:e2} = await SB.from('inv_catalog').select('id, store_id, file_name, row_count, version, updated_at, updated_by_name');
       if (e2) throw e2;
-      const first = CATV === -1;
-      CATV = data.version;
-      const c = {name:data.file_name, loaded:Date.parse(data.updated_at), by:data.updated_by_name, rows:data.data || [], version:data.version};
-      CAT = c.rows.length ? buildCatIndex(c) : null;
-      await idbSet('inv.catalog', {name:c.name, loaded:c.loaded, by:c.by, rows:c.rows, version:c.version});
-      if (!first) toast(`📋 Catálogo actualizado: ${c.rows.length.toLocaleString('es-ES')} productos`, 4000);
+      const first = CATV === -1, before = CAT && CAT.version;
+      CATV = v.version; CATMETA = data;
+      try{ localStorage.setItem('inv.catmeta', JSON.stringify(CATMETA)); }catch(e){}
+      CAT = await catForStore(curStore());
+      if (!first && CAT && CAT.version !== before) toast(`📋 Catálogo actualizado: ${CAT.rows.length.toLocaleString('es-ES')} productos`, 4000);
       renderAll();
     }
   }catch(e){ console.warn('syncCatalog', e); }
@@ -991,6 +1091,7 @@ const curZone = () => L && L.active ? L.zones.find(z => z.id === L.active) || nu
 const zoneUnits = z => round(z.items.reduce((a, it) => a + it.q, 0));
 function renderCatNotice(){
   const el = $('#catNotice'); if (!el) return;
+  if (CAT && CAT.fallback){ el.innerHTML = `<div class="notice warn">⚠ ${esc(myStoreName() || 'Tu tienda')} todavía no tiene su catálogo propio: se reconocen los códigos pero no se muestra el stock. ${isAdmin() ? 'Súbelo en <b>📋 Catálogo</b>.' : 'Avisa al administrador.'}</div>`; return; }
   el.innerHTML = CAT ? '' : `<div class="notice warn">⚠ Todavía no hay catálogo de productos cargado${isAdmin() ? '. Impórtalo en la pestaña <b>📋 Catálogo</b>' : '. Avisa al administrador'}. Mientras tanto se apunta el código tal cual.</div>`;
 }
 function renderHome(){
@@ -1328,33 +1429,85 @@ $('#delSubs').addEventListener('click', async () => {
 });
 function viewSub(s){ viewLines(`${s.zone} · ${s.user_name}`, `${fmtDT(Date.parse(s.created_at))} · ${s.line_count} productos · ${fmtN(+s.units)} unidades`, s.lines); }
 
-// Comparar lo recibido (sumado) con el stock del sistema
-let CMP = null;
-$('#cmpBtn').addEventListener('click', () => {
-  if (!hasStock()){ alert('El catálogo no tiene stock. Vuelve a importar el Excel de stock eligiendo la columna «Stock actual».'); return; }
-  const list = pickSubs(); if (!list.length){ toast('No hay envíos en la lista'); return; }
-  const agg = new Map();
-  for (const s of list) for (const [c, q] of s.lines) agg.set(c, round((agg.get(c) || 0) + +q));
+// Tienda de la lista de envíos: la elegida arriba o, si todos son de la misma, esa
+function storeForList(list){
+  const st = $('#subsStore').value;
+  if (st && st !== '-') return st;
+  const ids = [...new Set(list.map(s => s.store_id || null))];
+  if (ids.length === 1) return ids[0];
+  alert('Elige primero la tienda en el desplegable «🏬 Todas las tiendas».\n\nEl cierre y la comparación se hacen tienda por tienda, porque cada una tiene su stock.');
+  return undefined;
+}
+async function stockCatFor(st){
+  let K; try{ K = await catForStore(st); }catch(e){ alert('No se ha podido cargar el catálogo: ' + e.message); return null; }
+  if (!K || !K.hasStock){ alert(`${st ? storeName(st) : 'Esta tienda'} no tiene catálogo con stock.\n\nSúbelo en 📋 Catálogo eligiendo esa tienda (con la columna «Stock actual»).`); return null; }
+  return K;
+}
+// Suma lo contado y lo compara con el stock del catálogo K. También saca lo que tenía stock y no se ha contado
+function compareCounts(list, K){
+  const agg = new Map(), zs = new Map();
+  for (const s of list) for (const [c, q] of s.lines){
+    agg.set(c, round((agg.get(c) || 0) + +q));
+    if (!zs.has(c)) zs.set(c, []); zs.get(c).push(`${s.zone}: ${fmtN(+q)}`);
+  }
   const rows = [];
-  for (const [c, q] of agg){ const s = stockOf(c); rows.push({c, d:descOf(c), q, s, diff: s == null ? null : round(q - s)}); }
-  const counted = new Set([...agg.keys()].map(norm));
-  const missing = [];
-  for (const [erp, d, , st] of CAT.rows) if (+st > 0 && !counted.has(norm(erp))) missing.push({c:erp, d, q:0, s:+st, diff:-(+st), miss:true});
+  for (const [c, q] of agg){ const s = stockIn(K, c); rows.push({c, d:descIn(K, c), q, s, diff: s == null ? null : round(q - s), z:zs.get(c).join(' · ')}); }
+  const counted = new Set([...agg.keys()].map(norm)), missing = [];
+  for (const [erp, d, , st] of K.rows) if (+st > 0 && !counted.has(norm(erp))) missing.push({c:erp, d, q:0, s:+st, diff:-(+st), miss:true, z:''});
+  return {rows, missing};
+}
+function dlReview(list, K, st){
+  const {rows, missing} = compareCounts(list, K);
+  // estilos: 2 rojo · 3 naranja · 4 verde · 5 azul · 6 morado
+  const sit = r => r.miss ? ['NO CONTADO (había stock)', 3] : r.s == null ? ['NO ESTÁ EN CATÁLOGO', 6] : r.diff === 0 ? ['OK', 4] : r.diff < 0 ? ['FALTAN', 2] : ['SOBRAN', 5];
+  const ord = {2:0, 5:1, 3:2, 6:3, 4:4};
+  const all = [...rows, ...missing].map(r => ({...r, k:sit(r)}))
+    .sort((a, b) => ord[a.k[1]] - ord[b.k[1]] || Math.abs(b.diff ?? 0) - Math.abs(a.diff ?? 0) || a.c.localeCompare(b.c, 'es', {numeric:true}));
+  const head = ['Código', 'Descripción', 'Stock anterior', 'Contado', 'Diferencia', 'Situación', 'Zonas donde se contó'], W = [18, 46, 14, 11, 12, 26, 60];
+  const cmpSheet = (name, v) => ({name, generic:true, header:true, widths:W, rows:[head, ...v.map(r => [r.c, r.d, r.s ?? '', r.q, r.diff ?? '', r.k[0], r.z])], styles:[1, ...v.map(r => r.k[1])]});
+  const n = k => all.filter(r => r.k[1] === k).length, sname = st ? storeName(st) : 'Sin tienda';
+  const zl = list.slice().sort((a, b) => a.zone.localeCompare(b.zone, 'es', {numeric:true}));
+  const res = {name:'Resumen', generic:true, widths:[40, 70], rows:[
+    ['REVISIÓN DEL INVENTARIO', sname], ['Generado', fmtDT(now())], ['Stock comparado (catálogo)', `${K.name || ''} · subido el ${fmtDT(K.loaded)}`],
+    ['Zonas', list.length], ['Unidades contadas', round(list.reduce((a, s) => a + +s.units, 0))], ['Productos contados', rows.length], [],
+    ['RESULTADO', 'Productos'], ['OK (cuadra con el stock)', n(4)], ['FALTAN (se ha contado menos)', n(2)], ['SOBRAN (se ha contado más)', n(5)],
+    ['NO CONTADOS (tenían stock)', n(3)], ['NO ESTÁN EN EL CATÁLOGO', n(6)], [],
+    ['ZONAS INCLUIDAS', ''], ...zl.map(s => [s.zone, `${s.user_name} · ${fmtDT(Date.parse(s.created_at))} · ${s.line_count} productos · ${fmtN(+s.units)} uds`])
+  ], styles:[1, 0, 0, 0, 0, 0, 0, 1, 4, 2, 5, 3, 6, 0, 1]};
+  const nc = {name:'No contados', generic:true, header:true, widths:[18, 46, 14], rows:[['Código', 'Descripción', 'Stock anterior'], ...missing.sort((a, b) => b.s - a.s).map(r => [r.c, r.d, r.s])], styles:[1, ...missing.map(() => 3)]};
+  const zones = zl.map(s => ({name:`${s.zone} - ${s.user_name}`, generic:true, header:true, widths:[18, 46, 11],
+    rows:[['Código', 'Descripción', 'Contado'], ...s.lines.map(([c, q]) => [c, descIn(K, c), +q])], styles:[1]}));
+  download(buildXlsx([res, cmpSheet('Comparación', all), cmpSheet('Diferencias', all.filter(r => !r.miss && r.k[1] !== 4)), nc, ...zones]), `Revision_inventario_${safe(sname)}_${stamp()}.xlsx`, XLSX_T);
+}
+$('#dlReview').addEventListener('click', async () => {
+  const list = pickSubs(); if (!list.length){ toast('No hay envíos en la lista'); return; }
+  const st = storeForList(list); if (st === undefined) return;
+  const K = await stockCatFor(st); if (!K) return;
+  dlReview(list, K, st);
+});
+$('#dlErp').addEventListener('click', () => {
+  const list = pickSubs(); if (!list.length){ toast('No hay envíos en la lista'); return; }
+  if (storeForList(list) === undefined) return;
+  dlSubs(list, 'cons');
+});
+
+// Comparar lo recibido (sumado) con el stock de la tienda, en pantalla
+let CMP = null;
+$('#cmpBtn').addEventListener('click', async () => {
+  const list = pickSubs(); if (!list.length){ toast('No hay envíos en la lista'); return; }
+  const st = storeForList(list); if (st === undefined) return;
+  const K = await stockCatFor(st); if (!K) return;
+  const {rows, missing} = compareCounts(list, K);
   CMP = {list, rows, missing};
-  $('#vdTitle').textContent = '📊 Comparación con el stock';
+  $('#vdTitle').textContent = `📊 Comparación con el stock · ${st ? storeName(st) : 'Sin tienda'}`;
   const ok = rows.filter(r => r.diff === 0).length, dif = rows.filter(r => r.diff != null && r.diff !== 0).length, unk = rows.filter(r => r.s == null).length;
-  $('#vdBody').innerHTML = `<p class="muted small" style="margin-top:0">${list.length} envío(s) sumados · stock del catálogo del ${fmtDT(CAT.loaded)}</p>
+  $('#vdBody').innerHTML = `<p class="muted small" style="margin-top:0">${list.length} envío(s) sumados · stock del catálogo del ${fmtDT(K.loaded)}</p>
     <div class="row" style="margin-bottom:10px"><span class="badge b-ok">✔ ${ok} cuadran</span><span class="badge b-rep">⚠ ${dif} con diferencia</span>${unk ? `<span class="badge b-bad">${unk} sin catálogo</span>` : ''}<span class="badge">📦 ${missing.length} con stock y sin contar</span></div>
-    <div class="row" style="margin-bottom:10px"><select id="cmpSel" class="grow"><option value="diff">Contados con diferencia</option><option value="ok">Contados que cuadran</option><option value="miss">Con stock y sin contar (en lo seleccionado)</option><option value="all">Todos los contados</option></select><button class="primary" id="cmpXls">⬇ Excel comparativa</button></div>
+    <div class="row" style="margin-bottom:10px"><select id="cmpSel" class="grow"><option value="diff">Contados con diferencia</option><option value="ok">Contados que cuadran</option><option value="miss">Con stock y sin contar (en lo seleccionado)</option><option value="all">Todos los contados</option></select><button class="primary" id="cmpXls">⬇ Excel de revisión</button></div>
     <p class="muted small">Si solo has seleccionado algunas zonas, «con stock y sin contar» incluye productos que pueden estar en otras zonas.</p>
     <div id="cmpList"></div>`;
   $('#cmpSel').addEventListener('change', renderCmp);
-  $('#cmpXls').addEventListener('click', () => {
-    const head = ['Código', 'Descripción', 'Stock sistema', 'Contado', 'Diferencia', 'Situación'];
-    const sit = r => r.miss ? 'Con stock, sin contar' : r.s == null ? 'No está en catálogo' : r.diff === 0 ? 'Cuadra' : r.diff < 0 ? 'Faltan' : 'Sobran';
-    const all = [...CMP.rows, ...CMP.missing].sort((a, b) => (a.diff === 0) - (b.diff === 0) || Math.abs(b.diff ?? 0) - Math.abs(a.diff ?? 0));
-    download(buildXlsx([{name:'Comparativa', generic:true, rows:[head, ...all.map(r => [r.c, r.d, r.s ?? '', r.q, r.diff ?? '', sit(r)])]}]), `Comparativa_stock_${stamp()}.xlsx`, XLSX_T);
-  });
+  $('#cmpXls').addEventListener('click', () => dlReview(list, K, st));
   renderCmp(); $('#viewDlg').showModal();
 });
 function renderCmp(){
@@ -1390,7 +1543,8 @@ async function dlSubs(list, mode){
     const agg = new Map();
     for (const s of list) for (const [c, q] of s.lines) agg.set(c, round((agg.get(c) || 0) + +q));
     const rows = [...agg.entries()].filter(([, q]) => !(OPTS.skipZero && q === 0)).sort((a, b) => a[0].localeCompare(b[0], 'es', {numeric:true}));
-    download(buildXlsx([{name:'Inventario', rows}]), `Inventario_consolidado_${st}.xlsx`, XLSX_T);
+    const sn = [...new Set(list.map(s => s.store_id ? storeName(s.store_id) : (s.store_name || 'Sin tienda')))];
+    download(buildXlsx([{name:'Inventario', rows}]), sn.length === 1 ? `Inventario_ERP_${safe(sn[0])}_${st}.xlsx` : `Inventario_consolidado_${st}.xlsx`, XLSX_T);
   }
   const ids = list.filter(s => !s.downloaded_at).map(s => s.id);
   if (ids.length){ await SB.from('inv_submissions').update({downloaded_at:new Date().toISOString()}).in('id', ids); loadSubs(); }
@@ -1497,9 +1651,10 @@ $('#histList').addEventListener('click', e => {
 /* ================= ADMIN: catálogo ================= */
 function renderCat(){
   if (!$('#catStatus')) return;
-  $('#catStatus').innerHTML = CAT
-    ? `<div class="kv"><b>Productos</b><span><b style="color:var(--text)">${CAT.rows.length.toLocaleString('es-ES')}</b></span><b>Códigos de proveedor</b><span>${Object.keys(CAT.bc).length.toLocaleString('es-ES')} + ${MAPS.length} asignados a mano</span><b>Precio</b><span>${CAT.hasPrice ? '✔ incluido: se puede imprimir con precio' : '✖ no incluido (vuelve a importar eligiendo la columna «Precio (PVP)»)'}</span><b>Stock</b><span>${hasStock() ? '✔ incluido: los vendedores ven el stock y las diferencias' : '✖ no incluido (vuelve a importar eligiendo la columna «Stock actual»)'}</span><b>Archivo</b><span>${esc(CAT.name)}</span><b>Actualizado</b><span>${fmtDT(CAT.loaded)}${CAT.by ? ' por ' + esc(CAT.by) : ''}</span></div>`
-    : '<b>Todavía no hay catálogo.</b> Pulsa «Importar Excel de stock». Mientras no haya catálogo, los empleados pueden escanear cualquier código.';
+  const row = (label, m) => `<div class="urow" style="margin-bottom:6px"><div class="grow"><b>${label}</b><div class="small muted">${m && m.row_count ? `${m.row_count.toLocaleString('es-ES')} productos · ${esc(m.file_name || '')} · ${fmtDT(Date.parse(m.updated_at))}${m.updated_by_name ? ' por ' + esc(m.updated_by_name) : ''}` : '<span class="badge b-bad">sin catálogo propio</span>'}</div></div></div>`;
+  $('#catStatus').innerHTML = STORES.map(s => row('🏬 ' + esc(s.name), CATMETA.find(m => m.store_id === s.id))).join('')
+    + row('📋 General <span class="small muted">(se usa en las tiendas sin catálogo propio, sin stock)</span>', CATMETA.find(m => !m.store_id))
+    + (CAT ? `<p class="small muted" style="margin:6px 0 0">Tu catálogo ahora: ${CAT.rows.length.toLocaleString('es-ES')} productos · ${Object.keys(CAT.bc).length.toLocaleString('es-ES')} códigos de proveedor + ${MAPS.length} asignados a mano · precio ${CAT.hasPrice ? '✔' : '✖'} · stock ${CAT.hasStock ? '✔' : '✖'}</p>` : '');
   $('#optText').checked = OPTS.codeText; $('#optZero').checked = OPTS.skipZero;
 }
 $('#optText').addEventListener('change', e => { OPTS.codeText = e.target.checked; saveOpts(); });
@@ -1612,7 +1767,7 @@ const colL = i => { let s = ''; i++; while (i > 0){ const m = (i - 1) % 26; s = 
 async function openMapDialog(name, sheets){
   if (!sheets.length) throw new Error('El archivo no tiene hojas.');
   MAP = {name, sheets, rows:[]};
-  $('#mapFile').textContent = name;
+  $('#mapFile').textContent = `${name} → ${$('#catStore').value ? storeName($('#catStore').value) : 'catálogo general'}`;
   $('#mapSheet').innerHTML = sheets.map((s, i) => `<option value="${i}">${esc(s.name)}</option>`).join('');
   $('#mapSheet').parentElement.hidden = sheets.length < 2;
   await loadMapSheet(0);
@@ -1661,12 +1816,16 @@ $('#mapGo').addEventListener('click', async () => {
   if (!byErp.size){ alert('No hay ningún código ERP en la columna elegida.'); return; }
   const rows = [...byErp.values()];
   $('#mapGo').disabled = true; $('#mapGo').textContent = 'Enviando a todos…';
-  const {error} = await SB.from('inv_catalog').update({data:rows, file_name:MAP.name, row_count:rows.length, updated_by:ME.id, updated_by_name:ME.display_name}).eq('id', 1);
+  const st = $('#catStore').value || null;
+  if (st && sc < 0 && !confirm('No has elegido la columna de stock. Sin stock no se podrá comparar el inventario de esta tienda. ¿Importar igualmente?')){ $('#mapGo').disabled = false; $('#mapGo').textContent = 'Importar y enviar a todos'; return; }
+  const payload = {data:rows, file_name:MAP.name, row_count:rows.length, updated_by:ME.id, updated_by_name:ME.display_name};
+  const ex = CATMETA.find(m => (m.store_id || null) === st);
+  const {error} = ex ? await SB.from('inv_catalog').update(payload).eq('id', ex.id) : await SB.from('inv_catalog').insert({...payload, store_id:st});
   $('#mapGo').disabled = false; $('#mapGo').textContent = 'Importar y enviar a todos';
   if (error){ alert('No se ha podido subir el catálogo: ' + error.message); return; }
   $('#mapDlg').close();
   await syncCatalog(true);
-  alert(`✔ Catálogo importado: ${rows.length.toLocaleString('es-ES')} productos.\n\nYa está disponible en todos los dispositivos.`);
+  alert(`✔ Catálogo de ${st ? storeName(st) : 'general'} importado: ${rows.length.toLocaleString('es-ES')} productos.\n\nYa está disponible en los dispositivos${st ? ' de esa tienda' : ''}.`);
 });
 
 /* ================= ADMIN: usuarios ================= */
@@ -1766,6 +1925,10 @@ function renderStorePickers(){
   pill.hidden = mine.length !== 1; pill.textContent = '🏬 ' + (myStoreName() || '');
   cur.hidden = mine.length < 2;
   if (mine.length > 1){ cur.innerHTML = mine.map(id => `<option value="${id}">🏬 ${esc(storeName(id))}</option>`).join(''); cur.value = curStore(); }
+  const cs = $('#catStore'), csv = cs.value;
+  cs.innerHTML = STORES.map(s => `<option value="${s.id}">🏬 ${esc(s.name)}</option>`).join('') + '<option value="">📋 General (sin tienda)</option>';
+  cs.value = csv && [...cs.options].some(o => o.value === csv) ? csv : (STORES[0] ? STORES[0].id : '');
+  if (TAB === 'cat') renderCat();
   const nuBox = $('#nuStores'), nuSel = [...nuBox.querySelectorAll('input:checked')].map(i => i.value);
   nuBox.innerHTML = STORES.map(s => `<label><input type="checkbox" value="${s.id}" ${nuSel.includes(s.id) ? 'checked' : ''}> ${esc(s.name)}</label>`).join('') || '<span class="small muted">Crea primero las tiendas (abajo).</span>';
   const opts = STORES.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
@@ -1777,7 +1940,7 @@ function renderStorePickers(){
 $('#storeCur').addEventListener('change', e => {
   localStorage.setItem('inv.curstore.' + ME.id, e.target.value);
   toast(`🏬 Ahora cuentas en ${storeName(e.target.value)}. Las zonas nuevas irán a esta tienda.`);
-  renderStorePickers(); if (typeof renderHome === 'function') renderHome();
+  renderStorePickers(); useCatalog();
 });
 function renderStoresAdmin(){
   const count = id => USERS.filter(u => userStores(u).includes(id)).length;
@@ -1896,17 +2059,32 @@ function sheetXml(rows){
   return x + '</sheetData></worksheet>';
 }
 // Hoja con cabecera y varias columnas (texto o número), para informes como la comparativa
-function sheetXmlGeneric(rows){
+function sheetXmlGeneric(rows, sh = {}){
   const col = i => { let s = ''; i++; while (i > 0){ const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
-  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="20" customWidth="1"/><col min="2" max="2" width="50" customWidth="1"/><col min="3" max="6" width="16" customWidth="1"/></cols><sheetData>';
+  const W = sh.widths || [20, 50, 16, 16, 16, 16], nc = Math.max(1, ...rows.map(r => r.length)), st = sh.styles || [];
+  let x = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+    + (sh.header ? '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' : '')
+    + '<cols>' + W.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols><sheetData>';
   rows.forEach((r, i) => {
+    const s = st[i] ? ` s="${st[i]}"` : '';
     x += `<row r="${i + 1}">` + r.map((v, j) => {
       const ref = col(j) + (i + 1);
-      return (typeof v === 'number' && isFinite(v)) ? `<c r="${ref}"><v>${v}</v></c>` : `<c r="${ref}" t="inlineStr"><is><t>${xe(v ?? '')}</t></is></c>`;
+      return (typeof v === 'number' && isFinite(v)) ? `<c r="${ref}"${s}><v>${v}</v></c>` : `<c r="${ref}"${s} t="inlineStr"><is><t>${xe(v ?? '')}</t></is></c>`;
     }).join('') + '</row>';
   });
-  return x + '</sheetData></worksheet>';
+  x += '</sheetData>';
+  if (sh.header && rows.length > 1) x += `<autoFilter ref="A1:${col(nc - 1)}${rows.length}"/>`;
+  return x + '</worksheet>';
 }
+// 0 normal · 1 cabecera (negrita, gris) · 2 rojo · 3 naranja · 4 verde · 5 azul · 6 morado
+const XLSX_STYLES = (() => {
+  const fill = rgb => `<fill><patternFill patternType="solid"><fgColor rgb="FF${rgb}"/><bgColor indexed="64"/></patternFill></fill>`;
+  const xf = (font, fillId) => `<xf numFmtId="0" fontId="${font}" fillId="${fillId}" borderId="0" xfId="0"${font ? ' applyFont="1"' : ''}${fillId ? ' applyFill="1"' : ''}/>`;
+  return '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+    + '<fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' + ['D9D9D9', 'FFC7CE', 'FFE0B2', 'C6EFCE', 'DDEBF7', 'E4DFEC'].map(fill).join('') + '</fills>'
+    + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+    + '<cellXfs count="7">' + xf(0, 0) + xf(1, 2) + xf(0, 3) + xf(0, 4) + xf(0, 5) + xf(0, 6) + xf(0, 7) + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+})();
 function buildXlsx(sheets){
   const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', names = sheetNames(sheets.map(s => s.name));
   return zipBytes([
@@ -1914,8 +2092,8 @@ function buildXlsx(sheets){
     {name:'_rels/.rels', data: H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
     {name:'xl/workbook.xml', data: H + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + names.map((n, i) => `<sheet name="${xe(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>'},
     {name:'xl/_rels/workbook.xml.rels', data: H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') + `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
-    {name:'xl/styles.xml', data: H + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'},
-    ...sheets.map((s, i) => ({name:`xl/worksheets/sheet${i + 1}.xml`, data:s.generic ? sheetXmlGeneric(s.rows) : sheetXml(s.rows)}))
+    {name:'xl/styles.xml', data: H + XLSX_STYLES},
+    ...sheets.map((s, i) => ({name:`xl/worksheets/sheet${i + 1}.xml`, data:s.generic ? sheetXmlGeneric(s.rows, s) : sheetXml(s.rows)}))
   ]);
 }
 const XLSX_T = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
